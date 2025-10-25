@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Packet Inspector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #header {
+            background: #252526;
+            padding: 15px 20px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #header h1 {
+            font-size: 18px;
+            color: #cccccc;
+        }
+
+        #connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        #status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f48771;
+        }
+
+        #status-indicator.connected {
+            background: #89d185;
+        }
+
+        #ws-url {
+            padding: 6px 12px;
+            background: #3c3c3c;
+            border: 1px solid #5a5a5a;
+            color: #cccccc;
+            border-radius: 3px;
+            width: 300px;
+        }
+
+        #connect-btn {
+            padding: 6px 16px;
+            background: #0e639c;
+            border: none;
+            color: white;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #connect-btn:hover {
+            background: #1177bb;
+        }
+
+        #tabs {
+            background: #2d2d30;
+            padding: 0 20px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            gap: 2px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #2d2d30;
+            border: none;
+            color: #969696;
+            cursor: pointer;
+            border-top: 2px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab:hover {
+            color: #cccccc;
+        }
+
+        .tab.active {
+            color: #ffffff;
+            border-top-color: #007acc;
+            background: #1e1e1e;
+        }
+
+        .tab.disconnected {
+            opacity: 0.6;
+        }
+
+        .connection-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #89d185;
+        }
+
+        .connection-indicator.disconnected {
+            background: #f48771;
+        }
+
+        #main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        #packet-list {
+            width: 40%;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #list-header {
+            padding: 10px 15px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #clear-btn {
+            padding: 4px 10px;
+            background: #3c3c3c;
+            border: 1px solid #5a5a5a;
+            color: #cccccc;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        #clear-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .packet-item, .event-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #3e3e42;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .packet-item:hover, .event-item:hover {
+            background: #2a2d2e;
+        }
+
+        .packet-item.selected, .event-item.selected {
+            background: #094771;
+        }
+
+        .packet-item.clientbound {
+            border-left: 3px solid #569cd6;
+        }
+
+        .packet-item.serverbound {
+            border-left: 3px solid #4ec9b0;
+        }
+
+        .event-item.connected {
+            border-left: 3px solid #89d185;
+            background: #1a2e1a;
+        }
+
+        .event-item.disconnected {
+            border-left: 3px solid #f48771;
+            background: #2e1a1a;
+        }
+
+        .packet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .packet-id {
+            font-weight: 600;
+            color: #dcdcaa;
+        }
+
+        .packet-name {
+            font-weight: 600;
+            color: #dcdcaa;
+            font-size: 13px;
+        }
+
+        .packet-time {
+            font-size: 11px;
+            color: #858585;
+        }
+
+        .packet-meta {
+            font-size: 12px;
+            color: #9cdcfe;
+        }
+
+        .event-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        #packet-detail {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        #packet-detail.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6a6a6a;
+            font-style: italic;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h2 {
+            font-size: 14px;
+            color: #4fc1ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-field {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .detail-field:last-child {
+            border-bottom: none;
+        }
+
+        .field-label {
+            width: 150px;
+            color: #9cdcfe;
+            font-weight: 500;
+        }
+
+        .field-value {
+            flex: 1;
+            color: #ce9178;
+            word-break: break-all;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.clientbound {
+            background: #569cd6;
+            color: white;
+        }
+
+        .badge.serverbound {
+            background: #4ec9b0;
+            color: white;
+        }
+
+        .badge.connected {
+            background: #89d185;
+            color: white;
+        }
+
+        .badge.disconnected {
+            background: #f48771;
+            color: white;
+        }
+
+        pre {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+            border: 1px solid #3e3e42;
+        }
+
+        .hex-viewer {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .hex-line {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hex-offset {
+            color: #858585;
+        }
+
+        .hex-bytes {
+            color: #b5cea8;
+            flex: 1;
+        }
+
+        .hex-ascii {
+            color: #ce9178;
+        }
+
+        .no-connection {
+            padding: 20px;
+            text-align: center;
+            color: #6a6a6a;
+        }
+
+        #filter-bar {
+            padding: 10px 15px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #filter-bar input {
+            flex: 1;
+            padding: 6px 10px;
+            background: #3c3c3c;
+            border: 1px solid #5a5a5a;
+            color: #cccccc;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        #filter-bar select {
+            padding: 6px 10px;
+            background: #3c3c3c;
+            border: 1px solid #5a5a5a;
+            color: #cccccc;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+        #filter-bar label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #cccccc;
+            white-space: nowrap;
+        }
+
+        #filter-bar input[type="checkbox"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>🎮 Minecraft Packet Inspector</h1>
+        <input type="text" id="ws-url" placeholder="WebSocket URL (or 'demo' for sample data)" value="ws://localhost:8080">
+        <button id="connect-btn">Connect</button>
+        <div id="connection-status">
+            <div id="status-indicator"></div>
+            <span id="status-text">Disconnected</span>
+        </div>
+    </div>
+
+    <div id="tabs"></div>
+
+    <div id="main-content">
+        <div id="packet-list">
+            <div id="list-header">
+                <span id="packet-count">No events</span>
+                <button id="clear-btn">Clear</button>
+            </div>
+            <div id="filter-bar">
+                <input type="text" id="search-input" placeholder="Search packets...">
+                <select id="direction-filter">
+                    <option value="all">All Directions</option>
+                    <option value="clientbound">Clientbound</option>
+                    <option value="serverbound">Serverbound</option>
+                </select>
+                <label>
+                    <input type="checkbox" id="show-events-checkbox" checked>
+                    Show Events
+                </label>
+            </div>
+            <div id="packets-container"></div>
+        </div>
+
+        <div id="packet-detail" class="empty">
+            Select a packet to view details
+        </div>
+    </div>
+
+    <script>
+        // Demo data - updated to new format
+        const DEMO_EVENTS = [
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Connected","data":0}},
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"Handshake","packet_id":0,"state":"Handshaking","is_clientbound":false,"data":{"protocol_version":773,"server_address":"localhost","server_port":25565,"next_state":1},"wire_data":[0,133,6,9,108,111,99,97,108,104,111,115,116,99,221,1]}}},
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"StatusRequest","packet_id":0,"state":"Status","is_clientbound":false,"data":{"StatusRequest":null},"wire_data":[0]}}},
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"StatusResponse","packet_id":0,"state":"Status","is_clientbound":true,"data":{"StatusResponse":{"json_response":"{\"description\":\"Sample\",\"enforcesSecureChat\":false,\"favicon\":\"\",\"players\":{\"max\":100,\"online\":5,\"sample\":[]},\"version\":{\"name\":\"1.21.10\",\"protocol\":773}}"}},"wire_data":[156,1,0,153,1,123,34,100,101,115,99,114,105,112,116,105,111,110,34,58,34,83,97,109,112,108,101,34,44,34,101,110,102,111,114,99,101,115,83,101,99,117,114,101,67,104,97,116,34,58,102,97,108,115,101,44,34,102,97,118,105,99,111,110,34,58,34,34,44,34,112,108,97,121,101,114,115,34,58,123,34,109,97,120,34,58,49,48,48,44,34,111,110,108,105,110,101,34,58,53,44,34,115,97,109,112,108,101,34,58,91,93,125,44,34,118,101,114,115,105,111,110,34,58,123,34,110,97,109,101,34,58,34,49,46,50,49,46,49,48,34,44,34,112,114,111,116,111,99,111,108,34,58,55,55,51,125,125]}}},
+            {"unix_millis":1729854100884,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"PingRequest","packet_id":1,"state":"Status","is_clientbound":false,"data":{"PingRequest":{"payload":384167}},"wire_data":[1,0,0,0,0,0,5,220,167]}}},
+            {"unix_millis":1729854100884,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"PingResponse","packet_id":1,"state":"Status","is_clientbound":true,"data":{"PingResponse":{"payload":384167}},"wire_data":[9,1,0,0,0,0,0,5,220,167]}}},
+            {"unix_millis":1729854100885,"connection_id":0,"event_data":{"type":"Disconnected","data":0}}
+        ];
+
+        // State
+        let ws = null;
+        let demoMode = false;
+        let connections = new Map(); // Map<connection_id, {events: Array, connected: bool, connectedAt: timestamp, disconnectedAt: timestamp}>
+        let activeConnection = null;
+        let selectedItem = null;
+        let searchTerm = '';
+        let directionFilter = 'all';
+        let showEvents = true;
+
+        // DOM Elements
+        const wsUrlInput = document.getElementById('ws-url');
+        const connectBtn = document.getElementById('connect-btn');
+        const statusIndicator = document.getElementById('status-indicator');
+        const statusText = document.getElementById('status-text');
+        const tabsContainer = document.getElementById('tabs');
+        const packetsContainer = document.getElementById('packets-container');
+        const packetDetail = document.getElementById('packet-detail');
+        const packetCount = document.getElementById('packet-count');
+        const clearBtn = document.getElementById('clear-btn');
+        const searchInput = document.getElementById('search-input');
+        const directionFilterSelect = document.getElementById('direction-filter');
+        const showEventsCheckbox = document.getElementById('show-events-checkbox');
+
+        // Connect/Disconnect
+        connectBtn.addEventListener('click', () => {
+            if ((ws && ws.readyState === WebSocket.OPEN) || demoMode) {
+                disconnect();
+            } else {
+                connect();
+            }
+        });
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+            if (demoMode) {
+                demoMode = false;
+            }
+            statusIndicator.classList.remove('connected');
+            statusText.textContent = 'Disconnected';
+            connectBtn.textContent = 'Connect';
+            wsUrlInput.disabled = false;
+        }
+
+        function connect() {
+            const url = wsUrlInput.value.trim();
+            if (!url) return;
+
+            // Check for demo mode
+            if (url.toLowerCase() === 'demo') {
+                startDemoMode();
+                return;
+            }
+
+            ws = new WebSocket(url);
+
+            ws.onopen = () => {
+                statusIndicator.classList.add('connected');
+                statusText.textContent = 'Connected';
+                connectBtn.textContent = 'Disconnect';
+                wsUrlInput.disabled = true;
+            };
+
+            ws.onclose = () => {
+                statusIndicator.classList.remove('connected');
+                statusText.textContent = 'Disconnected';
+                connectBtn.textContent = 'Connect';
+                wsUrlInput.disabled = false;
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+                statusText.textContent = 'Error';
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    
+                    // Handle both single event and array of events
+                    const events = Array.isArray(data) ? data : [data];
+                    
+                    events.forEach(evt => {
+                        handleEvent(evt);
+                    });
+                } catch (error) {
+                    console.error('Failed to parse message:', error);
+                }
+            };
+        }
+
+        function startDemoMode() {
+            demoMode = true;
+            statusIndicator.classList.add('connected');
+            statusText.textContent = 'Demo Mode';
+            connectBtn.textContent = 'Disconnect';
+            wsUrlInput.disabled = true;
+
+            // Load demo events (static, no streaming)
+            DEMO_EVENTS.forEach(evt => {
+                handleEvent(evt);
+            });
+        }
+
+        function handleEvent(event) {
+            const connectionId = event.connection_id;
+            const eventType = event.event_data.type;
+            
+            if (!connections.has(connectionId)) {
+                connections.set(connectionId, {
+                    events: [],
+                    connected: false,
+                    connectedAt: null,
+                    disconnectedAt: null
+                });
+                if (activeConnection === null) {
+                    activeConnection = connectionId;
+                }
+            }
+            
+            const connection = connections.get(connectionId);
+            
+            // Handle different event types
+            if (eventType === 'Connected') {
+                connection.connected = true;
+                connection.connectedAt = event.unix_millis;
+            } else if (eventType === 'Disconnected') {
+                connection.connected = false;
+                connection.disconnectedAt = event.unix_millis;
+            }
+            
+            connection.events.push(event);
+            
+            renderTabs();
+            
+            if (activeConnection === connectionId) {
+                renderEventList();
+            }
+        }
+
+        function renderTabs() {
+            tabsContainer.innerHTML = '';
+            
+            for (const [connectionId, connection] of connections) {
+                const tab = document.createElement('button');
+                tab.className = 'tab';
+                if (connectionId === activeConnection) {
+                    tab.classList.add('active');
+                }
+                if (!connection.connected) {
+                    tab.classList.add('disconnected');
+                }
+                
+                const indicator = document.createElement('span');
+                indicator.className = 'connection-indicator';
+                if (!connection.connected) {
+                    indicator.classList.add('disconnected');
+                }
+                
+                const packetCount = connection.events.filter(e => e.event_data.type === 'Packet').length;
+                
+                tab.appendChild(indicator);
+                tab.appendChild(document.createTextNode(`Connection ${connectionId} (${packetCount})`));
+                
+                tab.addEventListener('click', () => {
+                    activeConnection = connectionId;
+                    selectedItem = null;
+                    renderTabs();
+                    renderEventList();
+                    renderDetail();
+                });
+                tabsContainer.appendChild(tab);
+            }
+        }
+
+        function getFilteredEvents() {
+            if (activeConnection === null) return [];
+            
+            const connection = connections.get(activeConnection);
+            if (!connection) return [];
+            
+            let events = connection.events;
+            
+            // Filter out connection events if checkbox is unchecked
+            if (!showEvents) {
+                events = events.filter(e => e.event_data.type === 'Packet');
+            }
+            
+            // Apply direction filter (only to packets)
+            if (directionFilter !== 'all') {
+                const isClientbound = directionFilter === 'clientbound';
+                events = events.filter(e => {
+                    if (e.event_data.type !== 'Packet') return true;
+                    return e.event_data.data.is_clientbound === isClientbound;
+                });
+            }
+            
+            // Apply search filter
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                events = events.filter(e => {
+                    if (e.event_data.type !== 'Packet') {
+                        return e.event_data.type.toLowerCase().includes(term);
+                    }
+                    const packet = e.event_data.data;
+                    return packet.name.toLowerCase().includes(term) ||
+                           packet.state.toLowerCase().includes(term) ||
+                           packet.packet_id.toString().includes(term) ||
+                           JSON.stringify(packet.data).toLowerCase().includes(term);
+                });
+            }
+            
+            return events;
+        }
+
+        function renderEventList() {
+            packetsContainer.innerHTML = '';
+            
+            const events = getFilteredEvents();
+            
+            if (events.length === 0) {
+                packetsContainer.innerHTML = '<div class="no-connection">No events to display</div>';
+                packetCount.textContent = 'No events';
+                return;
+            }
+            
+            const connection = connections.get(activeConnection);
+            const allEvents = connection ? connection.events : [];
+            const filteredCount = events.length;
+            const totalCount = allEvents.length;
+            
+            if (filteredCount !== totalCount) {
+                packetCount.textContent = `${filteredCount} of ${totalCount} events`;
+            } else {
+                packetCount.textContent = `${totalCount} event${totalCount !== 1 ? 's' : ''}`;
+            }
+            
+            events.forEach((event) => {
+                const time = new Date(event.unix_millis);
+                const timeStr = time.toLocaleTimeString() + '.' + String(time.getMilliseconds()).padStart(3, '0');
+                
+                if (event.event_data.type === 'Packet') {
+                    const packet = event.event_data.data;
+                    const item = document.createElement('div');
+                    item.className = 'packet-item';
+                    item.classList.add(packet.is_clientbound ? 'clientbound' : 'serverbound');
+                    
+                    if (selectedItem === event) {
+                        item.classList.add('selected');
+                    }
+                    
+                    item.innerHTML = `
+                        <div class="packet-header">
+                            <span class="packet-name">${packet.name}</span>
+                            <span class="packet-time">${timeStr}</span>
+                        </div>
+                        <div class="packet-meta">
+                            0x${packet.packet_id.toString(16).toUpperCase().padStart(2, '0')} • ${packet.state} • ${packet.is_clientbound ? 'S→C' : 'C→S'} • ${packet.wire_data.length}B
+                        </div>
+                    `;
+                    
+                    item.addEventListener('click', () => {
+                        selectedItem = event;
+                        renderEventList();
+                        renderDetail();
+                    });
+                    
+                    packetsContainer.appendChild(item);
+                } else {
+                    // Connection/Disconnection event
+                    const item = document.createElement('div');
+                    item.className = 'event-item';
+                    item.classList.add(event.event_data.type.toLowerCase());
+                    
+                    if (selectedItem === event) {
+                        item.classList.add('selected');
+                    }
+                    
+                    const eventText = event.event_data.type === 'Connected' 
+                        ? '🟢 Connection Established' 
+                        : '🔴 Connection Closed';
+                    
+                    item.innerHTML = `
+                        <div class="packet-header">
+                            <span class="event-text">${eventText}</span>
+                            <span class="packet-time">${timeStr}</span>
+                        </div>
+                    `;
+                    
+                    item.addEventListener('click', () => {
+                        selectedItem = event;
+                        renderEventList();
+                        renderDetail();
+                    });
+                    
+                    packetsContainer.appendChild(item);
+                }
+            });
+        }
+
+        function renderDetail() {
+            if (!selectedItem) {
+                packetDetail.className = 'empty';
+                packetDetail.innerHTML = 'Select an event to view details';
+                return;
+            }
+            
+            packetDetail.className = '';
+            
+            const time = new Date(selectedItem.unix_millis);
+            
+            if (selectedItem.event_data.type === 'Packet') {
+                const packet = selectedItem.event_data.data;
+                
+                const html = `
+                    <div class="detail-section">
+                        <h2>Packet Information</h2>
+                        <div class="detail-field">
+                            <div class="field-label">Name</div>
+                            <div class="field-value">${packet.name}</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Packet ID</div>
+                            <div class="field-value">0x${packet.packet_id.toString(16).toUpperCase().padStart(2, '0')} (${packet.packet_id})</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Connection</div>
+                            <div class="field-value">${selectedItem.connection_id}</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">State</div>
+                            <div class="field-value">${packet.state}</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Direction</div>
+                            <div class="field-value">
+                                <span class="badge ${packet.is_clientbound ? 'clientbound' : 'serverbound'}">
+                                    ${packet.is_clientbound ? 'Server → Client' : 'Client → Server'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Timestamp</div>
+                            <div class="field-value">${time.toLocaleString()}.${String(time.getMilliseconds()).padStart(3, '0')}</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Size</div>
+                            <div class="field-value">${packet.wire_data.length} bytes</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h2>Packet Data</h2>
+                        <pre>${JSON.stringify(packet.data, null, 2)}</pre>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h2>Wire Data (Hex)</h2>
+                        <pre class="hex-viewer">${formatHexDump(packet.wire_data)}</pre>
+                    </div>
+                `;
+                
+                packetDetail.innerHTML = html;
+            } else {
+                // Connection event
+                const eventType = selectedItem.event_data.type;
+                const isConnected = eventType === 'Connected';
+                
+                const html = `
+                    <div class="detail-section">
+                        <h2>Connection Event</h2>
+                        <div class="detail-field">
+                            <div class="field-label">Event Type</div>
+                            <div class="field-value">
+                                <span class="badge ${isConnected ? 'connected' : 'disconnected'}">
+                                    ${eventType}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Connection ID</div>
+                            <div class="field-value">${selectedItem.connection_id}</div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">Timestamp</div>
+                            <div class="field-value">${time.toLocaleString()}.${String(time.getMilliseconds()).padStart(3, '0')}</div>
+                        </div>
+                    </div>
+                `;
+                
+                packetDetail.innerHTML = html;
+            }
+        }
+
+        function formatHexDump(bytes) {
+            const lines = [];
+            for (let i = 0; i < bytes.length; i += 16) {
+                const offset = i.toString(16).toUpperCase().padStart(8, '0');
+                const chunk = bytes.slice(i, i + 16);
+                
+                const hex = chunk.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+                const hexPadded = hex + ' '.repeat((16 - chunk.length) * 3);
+                
+                const ascii = chunk.map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : '.').join('');
+                
+                lines.push(`<div class="hex-line"><span class="hex-offset">${offset}</span><span class="hex-bytes">${hexPadded}</span><span class="hex-ascii">${ascii}</span></div>`);
+            }
+            return lines.join('');
+        }
+
+        // Clear button
+        clearBtn.addEventListener('click', () => {
+            if (activeConnection !== null && connections.has(activeConnection)) {
+                connections.get(activeConnection).events.length = 0;
+                selectedItem = null;
+                renderTabs();
+                renderEventList();
+                renderDetail();
+            }
+        });
+
+        // Search and filter
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            selectedItem = null;
+            renderEventList();
+            renderDetail();
+        });
+
+        directionFilterSelect.addEventListener('change', (e) => {
+            directionFilter = e.target.value;
+            selectedItem = null;
+            renderEventList();
+            renderDetail();
+        });
+
+        showEventsCheckbox.addEventListener('change', (e) => {
+            showEvents = e.target.checked;
+            selectedItem = null;
+            renderEventList();
+            renderDetail();
+        });
+
+        // Initial render
+        renderTabs();
+        renderEventList();
+        renderDetail();
+    </script>
+</body>
+</html>
