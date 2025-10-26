@@ -122,6 +122,12 @@
             background: #f48771;
         }
 
+        .connection-state {
+            font-size: 11px;
+            color: #858585;
+            margin-left: 4px;
+        }
+
         #main-content {
             display: flex;
             flex: 1;
@@ -185,12 +191,12 @@
             border-left: 3px solid #4ec9b0;
         }
 
-        .event-item.connected {
-            border-left: 3px solid #89d185;
-            background: #1a2e1a;
+        .event-item.state-change {
+            border-left: 3px solid #dcdcaa;
+            background: #2a2a1a;
         }
 
-        .event-item.disconnected {
+        .event-item.state-change.disconnected {
             border-left: 3px solid #f48771;
             background: #2e1a1a;
         }
@@ -295,9 +301,9 @@
             color: white;
         }
 
-        .badge.connected {
-            background: #89d185;
-            color: white;
+        .badge.state-change {
+            background: #dcdcaa;
+            color: #1e1e1e;
         }
 
         .badge.disconnected {
@@ -415,7 +421,7 @@
                 </select>
                 <label>
                     <input type="checkbox" id="show-events-checkbox" checked>
-                    Show Events
+                    Show State Changes
                 </label>
             </div>
             <div id="packets-container"></div>
@@ -427,26 +433,27 @@
     </div>
 
     <script>
-        // Demo data - updated to new format
+        // Demo data - updated to new format with ChangeState
         const DEMO_EVENTS = [
-            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Connected","data":0}},
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"ChangeState","data":"Handshaking"}},
             {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"Handshake","packet_id":0,"state":"Handshaking","is_clientbound":false,"data":{"protocol_version":773,"server_address":"localhost","server_port":25565,"next_state":1},"wire_data":[0,133,6,9,108,111,99,97,108,104,111,115,116,99,221,1]}}},
+            {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"ChangeState","data":"Status"}},
             {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"StatusRequest","packet_id":0,"state":"Status","is_clientbound":false,"data":{"StatusRequest":null},"wire_data":[0]}}},
             {"unix_millis":1729854099883,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"StatusResponse","packet_id":0,"state":"Status","is_clientbound":true,"data":{"StatusResponse":{"json_response":"{\"description\":\"Sample\",\"enforcesSecureChat\":false,\"favicon\":\"\",\"players\":{\"max\":100,\"online\":5,\"sample\":[]},\"version\":{\"name\":\"1.21.10\",\"protocol\":773}}"}},"wire_data":[156,1,0,153,1,123,34,100,101,115,99,114,105,112,116,105,111,110,34,58,34,83,97,109,112,108,101,34,44,34,101,110,102,111,114,99,101,115,83,101,99,117,114,101,67,104,97,116,34,58,102,97,108,115,101,44,34,102,97,118,105,99,111,110,34,58,34,34,44,34,112,108,97,121,101,114,115,34,58,123,34,109,97,120,34,58,49,48,48,44,34,111,110,108,105,110,101,34,58,53,44,34,115,97,109,112,108,101,34,58,91,93,125,44,34,118,101,114,115,105,111,110,34,58,123,34,110,97,109,101,34,58,34,49,46,50,49,46,49,48,34,44,34,112,114,111,116,111,99,111,108,34,58,55,55,51,125,125]}}},
             {"unix_millis":1729854100884,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"PingRequest","packet_id":1,"state":"Status","is_clientbound":false,"data":{"PingRequest":{"payload":384167}},"wire_data":[1,0,0,0,0,0,5,220,167]}}},
             {"unix_millis":1729854100884,"connection_id":0,"event_data":{"type":"Packet","data":{"name":"PingResponse","packet_id":1,"state":"Status","is_clientbound":true,"data":{"PingResponse":{"payload":384167}},"wire_data":[9,1,0,0,0,0,0,5,220,167]}}},
-            {"unix_millis":1729854100885,"connection_id":0,"event_data":{"type":"Disconnected","data":0}}
+            {"unix_millis":1729854100885,"connection_id":0,"event_data":{"type":"ChangeState","data":"Disconnected"}}
         ];
 
         // State
         let ws = null;
         let demoMode = false;
-        let connections = new Map(); // Map<connection_id, {events: Array, connected: bool, connectedAt: timestamp, disconnectedAt: timestamp}>
+        let connections = new Map(); // Map<connection_id, {events: Array, currentState: string}>
         let activeConnection = null;
         let selectedItem = null;
         let searchTerm = '';
         let directionFilter = 'all';
-        let showEvents = true;
+        let showStateChanges = true;
 
         // DOM Elements
         const wsUrlInput = document.getElementById('ws-url');
@@ -552,9 +559,7 @@
             if (!connections.has(connectionId)) {
                 connections.set(connectionId, {
                     events: [],
-                    connected: false,
-                    connectedAt: null,
-                    disconnectedAt: null
+                    currentState: 'Unknown'
                 });
                 if (activeConnection === null) {
                     activeConnection = connectionId;
@@ -563,13 +568,9 @@
             
             const connection = connections.get(connectionId);
             
-            // Handle different event types
-            if (eventType === 'Connected') {
-                connection.connected = true;
-                connection.connectedAt = event.unix_millis;
-            } else if (eventType === 'Disconnected') {
-                connection.connected = false;
-                connection.disconnectedAt = event.unix_millis;
+            // Handle ChangeState events
+            if (eventType === 'ChangeState') {
+                connection.currentState = event.event_data.data;
             }
             
             connection.events.push(event);
@@ -590,13 +591,15 @@
                 if (connectionId === activeConnection) {
                     tab.classList.add('active');
                 }
-                if (!connection.connected) {
+                
+                const isDisconnected = connection.currentState === 'Disconnected';
+                if (isDisconnected) {
                     tab.classList.add('disconnected');
                 }
                 
                 const indicator = document.createElement('span');
                 indicator.className = 'connection-indicator';
-                if (!connection.connected) {
+                if (isDisconnected) {
                     indicator.classList.add('disconnected');
                 }
                 
@@ -604,6 +607,14 @@
                 
                 tab.appendChild(indicator);
                 tab.appendChild(document.createTextNode(`Connection ${connectionId} (${packetCount})`));
+                
+                // Add state badge
+                if (connection.currentState !== 'Unknown') {
+                    const stateBadge = document.createElement('span');
+                    stateBadge.className = 'connection-state';
+                    stateBadge.textContent = connection.currentState;
+                    tab.appendChild(stateBadge);
+                }
                 
                 tab.addEventListener('click', () => {
                     activeConnection = connectionId;
@@ -624,8 +635,8 @@
             
             let events = connection.events;
             
-            // Filter out connection events if checkbox is unchecked
-            if (!showEvents) {
+            // Filter out state change events if checkbox is unchecked
+            if (!showStateChanges) {
                 events = events.filter(e => e.event_data.type === 'Packet');
             }
             
@@ -642,8 +653,8 @@
             if (searchTerm) {
                 const term = searchTerm.toLowerCase();
                 events = events.filter(e => {
-                    if (e.event_data.type !== 'Packet') {
-                        return e.event_data.type.toLowerCase().includes(term);
+                    if (e.event_data.type === 'ChangeState') {
+                        return e.event_data.data.toLowerCase().includes(term);
                     }
                     const packet = e.event_data.data;
                     return packet.name.toLowerCase().includes(term) ||
@@ -709,23 +720,25 @@
                     });
                     
                     packetsContainer.appendChild(item);
-                } else {
-                    // Connection/Disconnection event
+                } else if (event.event_data.type === 'ChangeState') {
+                    // State change event
+                    const newState = event.event_data.data;
                     const item = document.createElement('div');
-                    item.className = 'event-item';
-                    item.classList.add(event.event_data.type.toLowerCase());
+                    item.className = 'event-item state-change';
+                    
+                    if (newState === 'Disconnected') {
+                        item.classList.add('disconnected');
+                    }
                     
                     if (selectedItem === event) {
                         item.classList.add('selected');
                     }
                     
-                    const eventText = event.event_data.type === 'Connected' 
-                        ? '🟢 Connection Established' 
-                        : '🔴 Connection Closed';
+                    const stateIcon = newState === 'Disconnected' ? '🔴' : '🔄';
                     
                     item.innerHTML = `
                         <div class="packet-header">
-                            <span class="event-text">${eventText}</span>
+                            <span class="event-text">${stateIcon} State: ${newState}</span>
                             <span class="packet-time">${timeStr}</span>
                         </div>
                     `;
@@ -804,21 +817,25 @@
                 `;
                 
                 packetDetail.innerHTML = html;
-            } else {
-                // Connection event
-                const eventType = selectedItem.event_data.type;
-                const isConnected = eventType === 'Connected';
+            } else if (selectedItem.event_data.type === 'ChangeState') {
+                // State change event
+                const newState = selectedItem.event_data.data;
+                const isDisconnected = newState === 'Disconnected';
                 
                 const html = `
                     <div class="detail-section">
-                        <h2>Connection Event</h2>
+                        <h2>State Change Event</h2>
                         <div class="detail-field">
                             <div class="field-label">Event Type</div>
                             <div class="field-value">
-                                <span class="badge ${isConnected ? 'connected' : 'disconnected'}">
-                                    ${eventType}
+                                <span class="badge ${isDisconnected ? 'disconnected' : 'state-change'}">
+                                    State Change
                                 </span>
                             </div>
+                        </div>
+                        <div class="detail-field">
+                            <div class="field-label">New State</div>
+                            <div class="field-value">${newState}</div>
                         </div>
                         <div class="detail-field">
                             <div class="field-label">Connection ID</div>
@@ -855,6 +872,7 @@
         clearBtn.addEventListener('click', () => {
             if (activeConnection !== null && connections.has(activeConnection)) {
                 connections.get(activeConnection).events.length = 0;
+                connections.get(activeConnection).currentState = 'Unknown';
                 selectedItem = null;
                 renderTabs();
                 renderEventList();
@@ -878,7 +896,7 @@
         });
 
         showEventsCheckbox.addEventListener('change', (e) => {
-            showEvents = e.target.checked;
+            showStateChanges = e.target.checked;
             selectedItem = null;
             renderEventList();
             renderDetail();

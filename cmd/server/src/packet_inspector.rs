@@ -104,9 +104,8 @@ pub struct PacketInspectorEvent {
 #[derive(Serialize, Clone, Debug)]
 #[serde(tag = "type", content = "data")]
 pub enum PacketInspectorEventData {
-    Connected(u32),
     Packet(PacketInspectorPacket),
-    Disconnected(u32),
+    ChangeState(String),
 }
 
 #[derive(Debug, Clone, Serialize)]

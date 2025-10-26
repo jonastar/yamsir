@@ -1,4 +1,7 @@
-use std::io::{Read, Write};
+use std::{
+    io::{Read, Write},
+    u32,
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -8,6 +11,47 @@ pub trait NetworkData {
         Self: Sized;
 
     fn write_to_buffer<T: Write>(&self, buffer: &mut T) -> anyhow::Result<()>;
+}
+
+// Simple macro to turn structs of packet data into packet structs with networkdata implemented
+macro_rules! define_network_object {
+    ($name:ident, { $($field:ident: $type:ty),* $(,)? })  => {
+        #[derive(Debug, Clone, ::serde::Serialize, ::serde::Deserialize)]
+        pub struct $name {
+            $( pub $field: $type, )*
+        }
+
+        impl $crate::networkdata::NetworkData for $name {
+            fn read_from_buffer<R: ::std::io::Read>(buffer: &mut R) -> anyhow::Result<Self> {
+                Ok($name {
+                    $( $field: <$type as $crate::networkdata::NetworkData>::read_from_buffer(buffer)?, )*
+                })
+            }
+
+            fn write_to_buffer<W: ::std::io::Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
+                $( self.$field.write_to_buffer(buffer)?; )*
+                Ok(())
+            }
+        }
+    };
+}
+
+macro_rules! define_network_newtype {
+    ($name:ident, $inner:ty) => {
+        #[derive(Debug, Clone, ::serde::Serialize, ::serde::Deserialize)]
+        pub struct $name(pub $inner);
+
+        impl $crate::networkdata::NetworkData for $name {
+            fn read_from_buffer<T: ::std::io::Read>(buffer: &mut T) -> anyhow::Result<Self> {
+                let inner = <$inner as $crate::networkdata::NetworkData>::read_from_buffer(buffer)?;
+                Ok($name(inner))
+            }
+
+            fn write_to_buffer<T: ::std::io::Write>(&self, buffer: &mut T) -> anyhow::Result<()> {
+                self.0.write_to_buffer(buffer)
+            }
+        }
+    };
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
@@ -58,22 +102,45 @@ impl NetworkData for VarInt {
     }
 }
 
-impl NetworkData for String {
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct BlockPosition {
+    pub x: i32,
+    pub y: i32,
+    pub z: i32,
+}
+
+impl NetworkData for BlockPosition {
     fn read_from_buffer<T: Read>(buffer: &mut T) -> anyhow::Result<Self> {
-        let s = LimitedString::<1_000_000>::read_from_buffer(buffer)?;
-        Ok(s.0)
+        let mut read_buf = [0u8; 8];
+        buffer
+            .read_exact(&mut read_buf)
+            .map_err(|e| anyhow::anyhow!("Failed to read BlockPosition bytes: {}", e))?;
+        let val = i64::read_from_buffer(buffer)?;
+
+        let x = val >> 38;
+        let y = val << 52 >> 52;
+        let z = val << 26 >> 38;
+
+        Ok(BlockPosition {
+            x: x as i32,
+            y: y as i32,
+            z: z as i32,
+        })
     }
 
     fn write_to_buffer<T: Write>(&self, buffer: &mut T) -> anyhow::Result<()> {
-        let limited_string = LimitedString::<1_000_000>(self.clone());
-        limited_string.write_to_buffer(buffer)
+        let num = ((self.x as i64 & 0x3FFFFFF) << 38)
+            | ((self.z as i64 & 0x3FFFFFF) << 12)
+            | (self.y as i64 & 0xFFF);
+
+        num.write_to_buffer(buffer)
     }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LimitedString<const MAX_LENGTH: usize>(pub String);
+pub struct PrefixedString<const MAX_LENGTH: usize = 1_000_000>(pub String);
 
-impl<const MAX_LENGTH: usize> NetworkData for LimitedString<MAX_LENGTH> {
+impl<const MAX_LENGTH: usize> NetworkData for PrefixedString<MAX_LENGTH> {
     fn read_from_buffer<T: Read>(buffer: &mut T) -> anyhow::Result<Self> {
         /*
 
@@ -94,7 +161,7 @@ impl<const MAX_LENGTH: usize> NetworkData for LimitedString<MAX_LENGTH> {
         }
 
         if length == 0 {
-            return Ok(LimitedString(String::new()));
+            return Ok(PrefixedString(String::new()));
         }
 
         let mut read_buf = vec![0u8; length];
@@ -105,7 +172,7 @@ impl<const MAX_LENGTH: usize> NetworkData for LimitedString<MAX_LENGTH> {
         let string = String::from_utf8(read_buf)
             .map_err(|e| anyhow::anyhow!("Failed to convert bytes to string: {}", e))?;
 
-        Ok(LimitedString(string))
+        Ok(PrefixedString(string))
     }
 
     fn write_to_buffer<T: Write>(&self, buffer: &mut T) -> anyhow::Result<()> {
@@ -161,40 +228,16 @@ impl NetworkData for bool {
     }
 }
 
-impl<T: NetworkData> NetworkData for Vec<T> {
-    fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
-        let length_varint = VarInt::read_from_buffer(buffer)?;
-        let length = length_varint.0 as usize;
-
-        let mut items = Vec::with_capacity(length);
-        for _ in 0..length {
-            let item = T::read_from_buffer(buffer)?;
-            items.push(item);
-        }
-        Ok(items)
-    }
-
-    fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        let length_varint = VarInt(self.len() as i32);
-        length_varint.write_to_buffer(buffer)?;
-
-        for item in self {
-            item.write_to_buffer(buffer)?;
-        }
-        Ok(())
-    }
-}
-
 #[derive(Debug, Serialize, Deserialize)]
-pub struct LimitedVec<T, const MAX_LENGTH: usize>(Vec<T>);
+pub struct PrefixedArray<T, const MAX_LENGTH: usize = { usize::MAX }>(pub Vec<T>);
 
-impl<T: Clone, const MAX_LENGTH: usize> Clone for LimitedVec<T, MAX_LENGTH> {
+impl<T: Clone, const MAX_LENGTH: usize> Clone for PrefixedArray<T, MAX_LENGTH> {
     fn clone(&self) -> Self {
-        LimitedVec(self.0.clone())
+        PrefixedArray(self.0.clone())
     }
 }
 
-impl<T: NetworkData, const MAX_LENGTH: usize> NetworkData for LimitedVec<T, MAX_LENGTH> {
+impl<T: NetworkData, const MAX_LENGTH: usize> NetworkData for PrefixedArray<T, MAX_LENGTH> {
     fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
         let length_varint = VarInt::read_from_buffer(buffer)?;
         let length = length_varint.0 as usize;
@@ -208,7 +251,7 @@ impl<T: NetworkData, const MAX_LENGTH: usize> NetworkData for LimitedVec<T, MAX_
             let item = T::read_from_buffer(buffer)?;
             items.push(item);
         }
-        Ok(LimitedVec(items))
+        Ok(PrefixedArray(items))
     }
 
     fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
@@ -222,21 +265,12 @@ impl<T: NetworkData, const MAX_LENGTH: usize> NetworkData for LimitedVec<T, MAX_
     }
 }
 
+define_network_newtype!(UUID, u128);
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct UUID(pub u128);
+pub struct PrefixedOption<T>(pub Option<T>);
 
-impl NetworkData for UUID {
-    fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
-        let uuid_bytes = u128::read_from_buffer(buffer)?;
-        Ok(UUID(uuid_bytes))
-    }
-
-    fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        self.0.write_to_buffer(buffer)
-    }
-}
-
-impl<T: NetworkData> NetworkData for Option<T> {
+impl<T: NetworkData> NetworkData for PrefixedOption<T> {
     fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self>
     where
         Self: Sized,
@@ -244,14 +278,14 @@ impl<T: NetworkData> NetworkData for Option<T> {
         let is_some = bool::read_from_buffer(buffer)?;
         if is_some {
             let value = T::read_from_buffer(buffer)?;
-            Ok(Some(value))
+            Ok(PrefixedOption(Some(value)))
         } else {
-            Ok(None)
+            Ok(PrefixedOption(None))
         }
     }
 
     fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        match self {
+        match &self.0 {
             Some(value) => {
                 true.write_to_buffer(buffer)?;
                 value.write_to_buffer(buffer)?;
@@ -264,66 +298,101 @@ impl<T: NetworkData> NetworkData for Option<T> {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GameProfile {
-    pub id: UUID,
-    pub name: LimitedString<16>,
-    pub properties: LimitedVec<GameProfileProperty, 16>,
+define_network_object!(GameProfile, {
+    id: UUID,
+    name: PrefixedString<16>,
+    properties: PrefixedArray<GameProfileProperty, 16>,
+});
+
+define_network_object!(GameProfileProperty, {
+    name: PrefixedString<64>,
+    value: PrefixedString<32767>,
+    signature: PrefixedOption<PrefixedString<256>>,
+});
+
+define_network_newtype!(Identifier, PrefixedString<32767>);
+
+impl Identifier {
+    pub fn from_string(s: impl Into<String>) -> Self {
+        Self(PrefixedString(s.into()))
+    }
 }
 
-impl NetworkData for GameProfile {
-    fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
-        Ok(GameProfile {
-            id: NetworkData::read_from_buffer(buffer)?,
-            name: NetworkData::read_from_buffer(buffer)?,
-            properties: NetworkData::read_from_buffer(buffer)?,
-        })
+define_network_object!(Tags, {
+    registry: Identifier,
+    entries: PrefixedArray<Tag>,
+});
+
+define_network_object!(Tag, {
+    name: Identifier,
+    values: PrefixedArray<VarInt>,
+});
+
+define_network_object!(KnownPack, {
+    namespace: PrefixedString<32767>,
+    id: PrefixedString<32767>,
+    version: PrefixedString<32767>,
+});
+
+define_network_object!(CustomReportDetail, {
+    title: PrefixedString<128>,
+    description: PrefixedString<4096>,
+});
+
+define_network_object!(ServerLink, {
+    label: Either<VarInt, TextComponent>,
+    description: PrefixedString<4096>,
+});
+
+define_network_object!(DeathLocationInfo, {
+    death_dimension_name: Identifier,
+    death_location: BlockPosition,
+});
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum Either<L, R> {
+    Left(L),
+    Right(R),
+}
+
+// TODO NBT implementation
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TextComponent;
+
+impl NetworkData for TextComponent {
+    fn read_from_buffer<T: Read>(_buffer: &mut T) -> anyhow::Result<Self> {
+        Ok(TextComponent)
     }
 
-    fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        self.id.write_to_buffer(buffer)?;
-        self.name.write_to_buffer(buffer)?;
-        self.properties.write_to_buffer(buffer)?;
+    fn write_to_buffer<T: Write>(&self, _buffer: &mut T) -> anyhow::Result<()> {
         Ok(())
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GameProfileProperty {
-    pub name: LimitedString<64>,
-    pub value: LimitedString<32767>,
-    pub signature: Option<LimitedString<256>>,
-}
-
-impl NetworkData for GameProfileProperty {
-    fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
-        Ok(GameProfileProperty {
-            name: NetworkData::read_from_buffer(buffer)?,
-            value: NetworkData::read_from_buffer(buffer)?,
-            signature: NetworkData::read_from_buffer(buffer)?,
-        })
+impl<L: NetworkData, R: NetworkData> NetworkData for Either<L, R> {
+    fn read_from_buffer<T: Read>(buffer: &mut T) -> anyhow::Result<Self> {
+        let flag = bool::read_from_buffer(buffer)?;
+        if flag {
+            let left = L::read_from_buffer(buffer)?;
+            Ok(Either::Left(left))
+        } else {
+            let right = R::read_from_buffer(buffer)?;
+            Ok(Either::Right(right))
+        }
     }
 
-    fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        self.name.write_to_buffer(buffer)?;
-        self.value.write_to_buffer(buffer)?;
-        self.signature.write_to_buffer(buffer)?;
+    fn write_to_buffer<T: Write>(&self, buffer: &mut T) -> anyhow::Result<()> {
+        match self {
+            Either::Left(left) => {
+                true.write_to_buffer(buffer)?;
+                left.write_to_buffer(buffer)?;
+            }
+            Either::Right(right) => {
+                false.write_to_buffer(buffer)?;
+                right.write_to_buffer(buffer)?;
+            }
+        }
         Ok(())
-    }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Identifier(pub String);
-
-impl NetworkData for Identifier {
-    fn read_from_buffer<R: Read>(buffer: &mut R) -> anyhow::Result<Self> {
-        let s = LimitedString::<32767>::read_from_buffer(buffer)?;
-        Ok(Identifier(s.0))
-    }
-
-    fn write_to_buffer<W: Write>(&self, buffer: &mut W) -> anyhow::Result<()> {
-        let limited_string = LimitedString::<32767>(self.0.clone());
-        limited_string.write_to_buffer(buffer)
     }
 }
 

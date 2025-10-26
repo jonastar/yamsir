@@ -1,0 +1,4285 @@
+[
+  {
+    "name": "ServerboundStatusRequestPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPingRequestPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "time",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/status/ClientboundStatusResponsePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPongResponsePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "time",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundAcceptTeleportationPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundBlockEntityTagQueryPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "transactionId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSelectBundleItemPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "slotId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "selectedItemIndex",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundChangeDifficultyPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundChangeGameModePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChatAckPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "offset",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChatCommandPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "command",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChatCommandSignedPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "command",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "timeStamp",
+          "data": {
+            "Custom": "Instant"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "salt",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "argumentSignatures",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lastSeenMessages",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChatPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "message",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "timeStamp",
+          "data": {
+            "Custom": "Instant"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "salt",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "signature",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "MessageSignature"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lastSeenMessages",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChatSessionUpdatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "RemoteChatSession",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundChunkBatchReceivedPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "desiredChunksPerTick",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundClientCommandPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundClientTickEndPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundClientInformationPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "information",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundCommandSuggestionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "command",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundConfigurationAcknowledgedPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundContainerClickPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundContainerClosePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundContainerSlotStateChangedPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "slotId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newState",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundCookieResponsePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "key",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "payload",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "ClientboundStoreCookiePacket"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundDebugSubscriptionRequestPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundEditBookPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundEntityTagQueryPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "transactionId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundInteractPacket",
+    "data": {
+      "Composite": []
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundJigsawGeneratePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "levels",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "keepJigsaws",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundKeepAlivePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundLockDifficultyPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "locked",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundMovePlayerPacket.Pos",
+    "data": {
+      "Composite": [
+        {
+          "name": "x",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "horizontalCollision)",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundMovePlayerPacket.PosRot",
+    "data": {
+      "Composite": [
+        {
+          "name": "x",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "horizontalCollision)",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundMovePlayerPacket.Rot",
+    "data": {
+      "Composite": [
+        {
+          "name": "yRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "horizontalCollision)",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundMovePlayerPacket.StatusOnly",
+    "data": {
+      "Composite": [
+        {
+          "name": "horizontalCollision)",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPaddleBoatPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "left",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "right",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPickItemFromBlockPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPickItemFromEntityPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPingRequestPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "time",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPlaceRecipePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPlayerAbilitiesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "$$1",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPlayerActionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "get3DDataValue()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sequence",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPlayerCommandPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "data",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPlayerInputPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPlayerLoadedPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundPongPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundRecipeBookChangeSettingsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "bookType",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "isOpen",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "isFiltering",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundRecipeBookSeenRecipePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundRenameItemPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundResourcePackPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": {
+            "Custom": "UUID"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSeenAdvancementsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "tab",
+          "data": "PrefixedString",
+          "optional": true,
+          "optional_comment": "this.action == ServerboundSeenAdvancementsPacket.Action.OPENED_TAB"
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSelectTradePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "item",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetBeaconPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSetCarriedItemPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "slot",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSetCommandBlockPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "command",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "mode",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "$$1",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSetCommandMinecartPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entity",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "command",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "trackOutput",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetCreativeModeSlotPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSetJigsawBlockPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "target",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pool",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "finalState",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getSerializedName()",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "selectionPriority",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "placementPriority",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSetStructureBlockPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "updateType",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "mode",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getX()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getY()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getZ()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getX()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getY()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "getZ()",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "mirror",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "rotation",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "data",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "integrity",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "seed",
+          "data": "VarLong",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "$$1",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetTestBlockPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSignUpdatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "isFrontText",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundSwingPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "hand",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundTeleportToEntityPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "uuid",
+          "data": {
+            "Custom": "UUID"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundTestInstanceBlockActionPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundUseItemOnPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "hand",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "blockHit",
+          "data": "BlockHitResult",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sequence",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundUseItemPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "hand",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sequence",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ServerboundCustomClickActionPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundAddEntityPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "uuid",
+          "data": {
+            "Custom": "UUID"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "type",
+          "data": "RegistryReference",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "x",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "movement",
+          "data": "LpVec3",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yHeadRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "data",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundAnimatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "action",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundAwardStatsPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundBlockChangedAckPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sequence",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundBlockDestructionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "progress",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundBlockEventPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "b0",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "b1",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "block",
+          "data": "RegistryReference",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundBossEventPacket",
+    "data": {
+      "Composite": []
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundChangeDifficultyPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundChunkBatchFinishedPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "batchSize",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundChunkBatchStartPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundChunksBiomesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "chunkBiomeData",
+          "data": {
+            "PrefixedArray": {
+              "name": "chunkBiomeData",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundClearTitlesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "resetTimes",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundCommandsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entries",
+          "data": {
+            "PrefixedArray": {
+              "name": "entries",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "rootIndex",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundContainerClosePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundContainerSetContentPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundContainerSetDataPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "id",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "value",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundContainerSetSlotPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "stateId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "slot",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "itemStack",
+          "data": {
+            "Custom": "ItemStack"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundCookieRequestPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "key",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundCooldownPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundCustomChatCompletionsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "action",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "entries",
+          "data": {
+            "PrefixedArray": {
+              "name": "entries",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundDamageEventPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sourceType",
+          "data": "RegistryReference",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sourcePosition",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Composite": [
+                  {
+                    "name": "x()",
+                    "data": "Double",
+                    "optional": false,
+                    "optional_comment": null
+                  },
+                  {
+                    "name": "y()",
+                    "data": "Double",
+                    "optional": false,
+                    "optional_comment": null
+                  },
+                  {
+                    "name": "z()",
+                    "data": "Double",
+                    "optional": false,
+                    "optional_comment": null
+                  }
+                ]
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugBlockValuePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugChunkValuePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugEntityValuePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugEventPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundDebugSamplePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sample",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "I64",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "debugSampleType",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundDeleteChatPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "MessageSignature",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundDisconnectPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDisguisedChatPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundEntityEventPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "eventId",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundExplodePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundForgetLevelChunkPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundGameEventPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "param",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundGameTestHighlightPosPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundHorseScreenOpenPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "inventoryColumns",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "entityId",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundHurtAnimationPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yaw",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundInitializeBorderPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "newCenterX",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newCenterZ",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "oldSize",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newSize",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lerpTime",
+          "data": "VarLong",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newAbsoluteMaxSize",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "warningBlocks",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "warningTime",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundKeepAlivePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLevelChunkWithLightPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "x",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "chunkData",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lightData",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLevelEventPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "type",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "data",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "globalEvent",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLevelParticlesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "overrideLimiter",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "alwaysShow",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "x",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xDist",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yDist",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "zDist",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "maxSpeed",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "count",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "particle",
+          "data": "RegistryReference",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLightUpdatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "x",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lightData",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLoginPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "playerId",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "hardcore",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "levels",
+          "data": {
+            "PrefixedArray": {
+              "name": "levels",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "maxPlayers",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "chunkRadius",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "simulationDistance",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "reducedDebugInfo",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "showDeathScreen",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "doLimitedCrafting",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "commonPlayerSpawnInfo",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "enforcesSecureChat",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundMerchantOffersPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "containerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "offers",
+          "data": {
+            "Custom": "MerchantOffers"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "villagerLevel",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "villagerXp",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "showProgress",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "canRestock",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundMoveEntityPacket.Pos",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xa",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "ya",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "za",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "onGround",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundMoveEntityPacket.PosRot",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xa",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "ya",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "za",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "onGround",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMoveMinecartPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundMoveEntityPacket.Rot",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "xRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "onGround",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMoveVehiclePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundOpenBookPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "hand",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundOpenScreenPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundOpenSignEditorPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "pos",
+          "data": {
+            "Custom": "BlockPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "isFrontText",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPingPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPongResponsePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "time",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlaceGhostRecipePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerAbilitiesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "$$1",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "flyingSpeed",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "walkingSpeed",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerChatPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "globalIndex",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "sender",
+          "data": {
+            "Custom": "UUID"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "index",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "signature",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "MessageSignature"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "body",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "FilterMask",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "chatType",
+          "data": {
+            "Custom": "ChatType"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerCombatEndPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "duration",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerCombatEnterPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerCombatKillPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerInfoRemovePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "profileIds",
+          "data": {
+            "PrefixedArray": {
+              "name": "profileIds",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerInfoUpdatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "actions",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "entries",
+          "data": {
+            "PrefixedArray": {
+              "name": "entries",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundPlayerLookAtPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "fromAnchor",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "x",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "atEntity",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "entity",
+          "data": "VarInt",
+          "optional": true,
+          "optional_comment": "this.atEntity"
+        },
+        {
+          "name": "toAnchor",
+          "data": "VarInt",
+          "optional": true,
+          "optional_comment": "this.atEntity"
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerRotationPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookRemovePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookSettingsPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundRemoveEntitiesPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityIds",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "VarInt",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRemoveMobEffectPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundResetScorePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "owner",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "objectiveName",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "FriendlyByteBuf"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundResourcePackPopPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundResourcePackPushPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundRespawnPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "commonPlayerSpawnInfo",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "dataToKeep",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundRotateHeadPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "yHeadRot",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSectionBlocksUpdatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sectionPos",
+          "data": {
+            "Custom": "SectionPos"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "length",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSelectAdvancementsTabPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "tab",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "FriendlyByteBuf"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundServerDataPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetActionBarTextPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetBorderCenterPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "newCenterX",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newCenterZ",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetBorderLerpSizePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "oldSize",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "newSize",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "lerpTime",
+          "data": "VarLong",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetBorderSizePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "size",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetBorderWarningDelayPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "warningDelay",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetBorderWarningDistancePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "warningBlocks",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetCameraPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "cameraId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetChunkCacheCenterPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "x",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetChunkCacheRadiusPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "radius",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetCursorItemPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetDefaultSpawnPositionPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetDisplayObjectivePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "DisplaySlot::id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "objectiveName",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetEntityDataPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetEntityLinkPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sourceId",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "destId",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetEntityMotionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "movement",
+          "data": "LpVec3",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetEquipmentPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entity",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetExperiencePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "experienceProgress",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "experienceLevel",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "totalExperience",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetHealthPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "health",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "food",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "saturation",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetHeldSlotPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetObjectivePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "objectiveName",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "method",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "displayName",
+          "data": {
+            "Custom": "ComponentSerialization"
+          },
+          "optional": true,
+          "optional_comment": "this.method == 0 || this.method == 2"
+        },
+        {
+          "name": "renderType",
+          "data": "VarInt",
+          "optional": true,
+          "optional_comment": "this.method == 0 || this.method == 2"
+        },
+        {
+          "name": "numberFormat",
+          "data": "RegistryReference",
+          "optional": true,
+          "optional_comment": "this.method == 0 || this.method == 2"
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetPassengersPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "vehicle",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "passengers",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "VarInt",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetPlayerInventoryPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetPlayerTeamPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "method",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": true,
+          "optional_comment": "shouldHaveParameters(this.method)"
+        },
+        {
+          "name": "players",
+          "data": {
+            "PrefixedArray": {
+              "name": "players",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": true,
+          "optional_comment": "shouldHavePlayerList(this.method)"
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetScorePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetSimulationDistancePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "simulationDistance",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetSubtitleTextPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetTimePacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetTitleTextPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSetTitlesAnimationPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "fadeIn",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "stay",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "fadeOut",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSoundEntityPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sound",
+          "data": {
+            "Custom": "SoundEvent"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "source",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "volume",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pitch",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "seed",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundSoundPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "sound",
+          "data": {
+            "Custom": "SoundEvent"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "source",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "x",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "y",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "z",
+          "data": "I32",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "volume",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "pitch",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "seed",
+          "data": "I64",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundStartConfigurationPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundStopSoundPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "3",
+          "data": "Byte",
+          "optional": true,
+          "optional_comment": "this.source != null"
+        },
+        {
+          "name": "source",
+          "data": "VarInt",
+          "optional": true,
+          "optional_comment": "this.source != null"
+        },
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": true,
+          "optional_comment": "this.source != null"
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundStoreCookiePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "key",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "payload",
+          "data": {
+            "Custom": "PAYLOAD_STREAM_CODEC"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSystemChatPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTabListPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundTagQueryPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "transactionId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "tag",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundTakeItemEntityPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "itemId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "playerId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "amount",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTeleportEntityPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTestInstanceBlockStatus.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundTickingStatePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "tickRate",
+          "data": "Float",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "isFrozen",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundTickingStepPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "tickSteps",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundTransferPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "host",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "port",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundUpdateAdvancementsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "reset",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "added",
+          "data": {
+            "Custom": "AdvancementHolder"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "removed",
+          "data": {
+            "PrefixedArray": {
+              "name": "removed",
+              "data": {
+                "Custom": "TODO"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "progress",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "showAdvancements",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundUpdateAttributesPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundUpdateMobEffectPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "entityId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "effect",
+          "data": {
+            "Custom": "MobEffect"
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "effectAmplifier",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "effectDurationTicks",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "flags",
+          "data": "Byte",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundUpdateRecipesPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundUpdateTagsPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "tags",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundProjectilePowerPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "id",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "accelerationPower",
+          "data": "Double",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundCustomReportDetailsPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundServerLinksPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTrackedWaypointPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundClearDialogPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundShowDialogPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundHelloPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "name",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "profileId",
+          "data": {
+            "Custom": "UUID"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundKeyPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "keybytes",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "Byte",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "encryptedChallenge",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "Byte",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundCustomQueryAnswerPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "transactionId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "payload",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "($$0x, $$1) -> $$1"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundLoginAcknowledgedPacket",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ServerboundCookieResponsePacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "key",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "payload",
+          "data": {
+            "PrefixOptional": {
+              "name": "",
+              "data": {
+                "Custom": "ClientboundStoreCookiePacket"
+              },
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/login/ClientboundLoginDisconnectPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundHelloPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "serverId",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "publicKey",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "Byte",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "challenge",
+          "data": {
+            "PrefixedArray": {
+              "name": "",
+              "data": "Byte",
+              "optional": false,
+              "optional_comment": null
+            }
+          },
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "shouldAuthenticate",
+          "data": "Boolean",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/login/ClientboundLoginFinishedPacket.java",
+    "data": "Unit",
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundLoginCompressionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "compressionThreshold",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundCustomQueryPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "transactionId",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "id()",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "payload",
+          "data": {
+            "Custom": "TODO"
+          },
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientboundCookieRequestPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "key",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  },
+  {
+    "name": "ClientIntentionPacket",
+    "data": {
+      "Composite": [
+        {
+          "name": "protocolVersion",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "hostName",
+          "data": "PrefixedString",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "port",
+          "data": "I16",
+          "optional": false,
+          "optional_comment": null
+        },
+        {
+          "name": "id()",
+          "data": "VarInt",
+          "optional": false,
+          "optional_comment": null
+        }
+      ]
+    },
+    "optional": false,
+    "optional_comment": null
+  }
+]
