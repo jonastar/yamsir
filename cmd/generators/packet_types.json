@@ -1,12 +1,12 @@
 [
   {
-    "name": "ServerboundStatusRequestPacket",
+    "name": "net.minecraft.network.protocol.status.ServerboundStatusRequestPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPingRequestPacket",
+    "name": "net.minecraft.network.protocol.ping.ServerboundPingRequestPacket",
     "data": {
       "Composite": [
         {
@@ -21,13 +21,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/status/ClientboundStatusResponsePacket.java",
+    "name": "net.minecraft.network.protocol.status.ClientboundStatusResponsePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundPongResponsePacket",
+    "name": "net.minecraft.network.protocol.ping.ClientboundPongResponsePacket",
     "data": {
       "Composite": [
         {
@@ -42,7 +42,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundAcceptTeleportationPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket",
     "data": {
       "Composite": [
         {
@@ -57,7 +57,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundBlockEntityTagQueryPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundBlockEntityTagQueryPacket",
     "data": {
       "Composite": [
         {
@@ -80,7 +80,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSelectBundleItemPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket",
     "data": {
       "Composite": [
         {
@@ -101,19 +101,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundChangeDifficultyPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundChangeGameModePacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundChangeGameModePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundChatAckPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChatAckPacket",
     "data": {
       "Composite": [
         {
@@ -128,7 +128,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundChatCommandPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChatCommandPacket",
     "data": {
       "Composite": [
         {
@@ -143,7 +143,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundChatCommandSignedPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket",
     "data": {
       "Composite": [
         {
@@ -188,7 +188,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundChatPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChatPacket",
     "data": {
       "Composite": [
         {
@@ -240,7 +240,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundChatSessionUpdatePacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket",
     "data": {
       "Composite": [
         {
@@ -257,7 +257,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundChunkBatchReceivedPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundChunkBatchReceivedPacket",
     "data": {
       "Composite": [
         {
@@ -272,7 +272,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundClientCommandPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundClientCommandPacket",
     "data": {
       "Composite": [
         {
@@ -287,13 +287,13 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundClientTickEndPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundClientTickEndPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundClientInformationPacket",
+    "name": "net.minecraft.network.protocol.common.ServerboundClientInformationPacket",
     "data": {
       "Composite": [
         {
@@ -310,7 +310,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundCommandSuggestionPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket",
     "data": {
       "Composite": [
         {
@@ -331,25 +331,25 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundConfigurationAcknowledgedPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundConfigurationAcknowledgedPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundContainerButtonClickPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundContainerClickPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundContainerClickPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundContainerClosePacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundContainerClosePacket",
     "data": {
       "Composite": [
         {
@@ -364,7 +364,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundContainerSlotStateChangedPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket",
     "data": {
       "Composite": [
         {
@@ -391,7 +391,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundCookieResponsePacket",
+    "name": "net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket",
     "data": {
       "Composite": [
         {
@@ -421,19 +421,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundDebugSubscriptionRequestPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundDebugSubscriptionRequestPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundEditBookPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundEditBookPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundEntityTagQueryPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundEntityTagQueryPacket",
     "data": {
       "Composite": [
         {
@@ -454,7 +454,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundInteractPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundInteractPacket",
     "data": {
       "Composite": []
     },
@@ -462,7 +462,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundJigsawGeneratePacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundJigsawGeneratePacket",
     "data": {
       "Composite": [
         {
@@ -491,7 +491,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundKeepAlivePacket",
+    "name": "net.minecraft.network.protocol.common.ServerboundKeepAlivePacket",
     "data": {
       "Composite": [
         {
@@ -506,7 +506,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundLockDifficultyPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket",
     "data": {
       "Composite": [
         {
@@ -521,7 +521,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundMovePlayerPacket.Pos",
+    "name": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos",
     "data": {
       "Composite": [
         {
@@ -554,7 +554,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundMovePlayerPacket.PosRot",
+    "name": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot",
     "data": {
       "Composite": [
         {
@@ -599,7 +599,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundMovePlayerPacket.Rot",
+    "name": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot",
     "data": {
       "Composite": [
         {
@@ -626,7 +626,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundMovePlayerPacket.StatusOnly",
+    "name": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.StatusOnly",
     "data": {
       "Composite": [
         {
@@ -641,13 +641,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundMoveVehiclePacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPaddleBoatPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundPaddleBoatPacket",
     "data": {
       "Composite": [
         {
@@ -668,19 +668,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPickItemFromBlockPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPickItemFromEntityPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPingRequestPacket",
+    "name": "net.minecraft.network.protocol.ping.ServerboundPingRequestPacket",
     "data": {
       "Composite": [
         {
@@ -695,13 +695,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPlaceRecipePacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPlayerAbilitiesPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket",
     "data": {
       "Composite": [
         {
@@ -716,7 +716,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundPlayerActionPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlayerActionPacket",
     "data": {
       "Composite": [
         {
@@ -751,7 +751,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundPlayerCommandPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket",
     "data": {
       "Composite": [
         {
@@ -778,19 +778,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundPlayerInputPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlayerInputPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPlayerLoadedPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundPongPacket",
+    "name": "net.minecraft.network.protocol.common.ServerboundPongPacket",
     "data": {
       "Composite": [
         {
@@ -805,7 +805,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundRecipeBookChangeSettingsPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundRecipeBookChangeSettingsPacket",
     "data": {
       "Composite": [
         {
@@ -832,13 +832,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundRecipeBookSeenRecipePacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundRecipeBookSeenRecipePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundRenameItemPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundRenameItemPacket",
     "data": {
       "Composite": [
         {
@@ -853,7 +853,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundResourcePackPacket",
+    "name": "net.minecraft.network.protocol.common.ServerboundResourcePackPacket",
     "data": {
       "Composite": [
         {
@@ -876,7 +876,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSeenAdvancementsPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSeenAdvancementsPacket",
     "data": {
       "Composite": [
         {
@@ -897,7 +897,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSelectTradePacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSelectTradePacket",
     "data": {
       "Composite": [
         {
@@ -912,13 +912,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetBeaconPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetBeaconPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundSetCarriedItemPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket",
     "data": {
       "Composite": [
         {
@@ -933,7 +933,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSetCommandBlockPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetCommandBlockPacket",
     "data": {
       "Composite": [
         {
@@ -968,7 +968,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSetCommandMinecartPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetCommandMinecartPacket",
     "data": {
       "Composite": [
         {
@@ -995,13 +995,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetCreativeModeSlotPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundSetJigsawBlockPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetJigsawBlockPacket",
     "data": {
       "Composite": [
         {
@@ -1060,7 +1060,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSetStructureBlockPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetStructureBlockPacket",
     "data": {
       "Composite": [
         {
@@ -1167,13 +1167,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundSetTestBlockPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundSetTestBlockPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundSignUpdatePacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSignUpdatePacket",
     "data": {
       "Composite": [
         {
@@ -1196,7 +1196,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundSwingPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundSwingPacket",
     "data": {
       "Composite": [
         {
@@ -1211,7 +1211,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundTeleportToEntityPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundTeleportToEntityPacket",
     "data": {
       "Composite": [
         {
@@ -1228,13 +1228,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ServerboundTestInstanceBlockActionPacket.java",
+    "name": "net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundUseItemOnPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundUseItemOnPacket",
     "data": {
       "Composite": [
         {
@@ -1261,7 +1261,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundUseItemPacket",
+    "name": "net.minecraft.network.protocol.game.ServerboundUseItemPacket",
     "data": {
       "Composite": [
         {
@@ -1294,13 +1294,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ServerboundCustomClickActionPacket.java",
+    "name": "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundAddEntityPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundAddEntityPacket",
     "data": {
       "Composite": [
         {
@@ -1377,7 +1377,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundAnimatePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundAnimatePacket",
     "data": {
       "Composite": [
         {
@@ -1398,13 +1398,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundAwardStatsPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundAwardStatsPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundBlockChangedAckPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundBlockChangedAckPacket",
     "data": {
       "Composite": [
         {
@@ -1419,7 +1419,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundBlockDestructionPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket",
     "data": {
       "Composite": [
         {
@@ -1448,13 +1448,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundBlockEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundBlockEventPacket",
     "data": {
       "Composite": [
         {
@@ -1489,13 +1489,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundBossEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundBossEventPacket",
     "data": {
       "Composite": []
     },
@@ -1503,13 +1503,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundChangeDifficultyPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundChunkBatchFinishedPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket",
     "data": {
       "Composite": [
         {
@@ -1524,13 +1524,13 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundChunkBatchStartPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundChunksBiomesPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket",
     "data": {
       "Composite": [
         {
@@ -1554,7 +1554,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundClearTitlesPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundClearTitlesPacket",
     "data": {
       "Composite": [
         {
@@ -1569,13 +1569,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundCommandSuggestionsPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundCommandsPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundCommandsPacket",
     "data": {
       "Composite": [
         {
@@ -1605,7 +1605,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundContainerClosePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundContainerClosePacket",
     "data": {
       "Composite": [
         {
@@ -1620,13 +1620,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundContainerSetContentPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundContainerSetDataPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket",
     "data": {
       "Composite": [
         {
@@ -1653,7 +1653,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundContainerSetSlotPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket",
     "data": {
       "Composite": [
         {
@@ -1688,7 +1688,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundCookieRequestPacket",
+    "name": "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket",
     "data": {
       "Composite": [
         {
@@ -1703,13 +1703,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundCooldownPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundCooldownPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundCustomChatCompletionsPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket",
     "data": {
       "Composite": [
         {
@@ -1739,7 +1739,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundDamageEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundDamageEventPacket",
     "data": {
       "Composite": [
         {
@@ -1794,31 +1794,31 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugBlockValuePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugChunkValuePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugEntityValuePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDebugEventPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundDebugEventPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundDebugSamplePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundDebugSamplePacket",
     "data": {
       "Composite": [
         {
@@ -1846,7 +1846,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundDeleteChatPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundDeleteChatPacket",
     "data": {
       "Composite": [
         {
@@ -1863,19 +1863,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundDisconnectPacket.java",
+    "name": "net.minecraft.network.protocol.common.ClientboundDisconnectPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundDisguisedChatPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundEntityEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundEntityEventPacket",
     "data": {
       "Composite": [
         {
@@ -1896,19 +1896,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundEntityPositionSyncPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundExplodePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundExplodePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundForgetLevelChunkPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket",
     "data": {
       "Composite": [
         {
@@ -1923,7 +1923,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundGameEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundGameEventPacket",
     "data": {
       "Composite": [
         {
@@ -1944,13 +1944,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundGameTestHighlightPosPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundHorseScreenOpenPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundHorseScreenOpenPacket",
     "data": {
       "Composite": [
         {
@@ -1977,7 +1977,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundHurtAnimationPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket",
     "data": {
       "Composite": [
         {
@@ -1998,7 +1998,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundInitializeBorderPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket",
     "data": {
       "Composite": [
         {
@@ -2055,7 +2055,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundKeepAlivePacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundKeepAlivePacket",
     "data": {
       "Composite": [
         {
@@ -2070,7 +2070,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundLevelChunkWithLightPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket",
     "data": {
       "Composite": [
         {
@@ -2107,7 +2107,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundLevelEventPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundLevelEventPacket",
     "data": {
       "Composite": [
         {
@@ -2142,7 +2142,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundLevelParticlesPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket",
     "data": {
       "Composite": [
         {
@@ -2217,7 +2217,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundLightUpdatePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundLightUpdatePacket",
     "data": {
       "Composite": [
         {
@@ -2246,7 +2246,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundLoginPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundLoginPacket",
     "data": {
       "Composite": [
         {
@@ -2332,13 +2332,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundMapItemDataPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundMerchantOffersPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket",
     "data": {
       "Composite": [
         {
@@ -2385,7 +2385,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundMoveEntityPacket.Pos",
+    "name": "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.Pos",
     "data": {
       "Composite": [
         {
@@ -2424,7 +2424,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundMoveEntityPacket.PosRot",
+    "name": "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.PosRot",
     "data": {
       "Composite": [
         {
@@ -2475,13 +2475,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMoveMinecartPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundMoveEntityPacket.Rot",
+    "name": "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.Rot",
     "data": {
       "Composite": [
         {
@@ -2514,13 +2514,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundMoveVehiclePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundOpenBookPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundOpenBookPacket",
     "data": {
       "Composite": [
         {
@@ -2535,13 +2535,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundOpenScreenPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundOpenScreenPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundOpenSignEditorPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket",
     "data": {
       "Composite": [
         {
@@ -2564,7 +2564,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPingPacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundPingPacket",
     "data": {
       "Composite": [
         {
@@ -2579,7 +2579,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPongResponsePacket",
+    "name": "net.minecraft.network.protocol.ping.ClientboundPongResponsePacket",
     "data": {
       "Composite": [
         {
@@ -2594,13 +2594,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlaceGhostRecipePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerAbilitiesPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket",
     "data": {
       "Composite": [
         {
@@ -2627,7 +2627,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerChatPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerChatPacket",
     "data": {
       "Composite": [
         {
@@ -2695,7 +2695,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerCombatEndPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerCombatEndPacket",
     "data": {
       "Composite": [
         {
@@ -2710,19 +2710,19 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerCombatEnterPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerCombatEnterPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerCombatKillPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerInfoRemovePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket",
     "data": {
       "Composite": [
         {
@@ -2746,7 +2746,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerInfoUpdatePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket",
     "data": {
       "Composite": [
         {
@@ -2776,7 +2776,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundPlayerLookAtPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket",
     "data": {
       "Composite": [
         {
@@ -2827,37 +2827,37 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundPlayerRotationPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookAddPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookRemovePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRecipeBookSettingsPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundRemoveEntitiesPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket",
     "data": {
       "Composite": [
         {
@@ -2879,13 +2879,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundRemoveMobEffectPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundResetScorePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundResetScorePacket",
     "data": {
       "Composite": [
         {
@@ -2915,7 +2915,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundResourcePackPopPacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket",
     "data": {
       "Composite": [
         {
@@ -2939,13 +2939,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundResourcePackPushPacket.java",
+    "name": "net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundRespawnPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundRespawnPacket",
     "data": {
       "Composite": [
         {
@@ -2968,7 +2968,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundRotateHeadPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundRotateHeadPacket",
     "data": {
       "Composite": [
         {
@@ -2989,7 +2989,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSectionBlocksUpdatePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSectionBlocksUpdatePacket",
     "data": {
       "Composite": [
         {
@@ -3012,7 +3012,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSelectAdvancementsTabPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket",
     "data": {
       "Composite": [
         {
@@ -3036,19 +3036,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundServerDataPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundServerDataPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetActionBarTextPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetBorderCenterPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket",
     "data": {
       "Composite": [
         {
@@ -3069,7 +3069,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetBorderLerpSizePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket",
     "data": {
       "Composite": [
         {
@@ -3096,7 +3096,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetBorderSizePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket",
     "data": {
       "Composite": [
         {
@@ -3111,7 +3111,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetBorderWarningDelayPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket",
     "data": {
       "Composite": [
         {
@@ -3126,7 +3126,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetBorderWarningDistancePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket",
     "data": {
       "Composite": [
         {
@@ -3141,7 +3141,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetCameraPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetCameraPacket",
     "data": {
       "Composite": [
         {
@@ -3156,7 +3156,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetChunkCacheCenterPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket",
     "data": {
       "Composite": [
         {
@@ -3177,7 +3177,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetChunkCacheRadiusPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetChunkCacheRadiusPacket",
     "data": {
       "Composite": [
         {
@@ -3192,19 +3192,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetCursorItemPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetDefaultSpawnPositionPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetDisplayObjectivePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket",
     "data": {
       "Composite": [
         {
@@ -3225,7 +3225,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetEntityDataPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket",
     "data": {
       "Composite": [
         {
@@ -3240,7 +3240,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetEntityLinkPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetEntityLinkPacket",
     "data": {
       "Composite": [
         {
@@ -3261,7 +3261,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetEntityMotionPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket",
     "data": {
       "Composite": [
         {
@@ -3282,7 +3282,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetEquipmentPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket",
     "data": {
       "Composite": [
         {
@@ -3297,7 +3297,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetExperiencePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetExperiencePacket",
     "data": {
       "Composite": [
         {
@@ -3324,7 +3324,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetHealthPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetHealthPacket",
     "data": {
       "Composite": [
         {
@@ -3351,13 +3351,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetHeldSlotPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetObjectivePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetObjectivePacket",
     "data": {
       "Composite": [
         {
@@ -3398,7 +3398,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetPassengersPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetPassengersPacket",
     "data": {
       "Composite": [
         {
@@ -3426,13 +3426,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetPlayerInventoryPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetPlayerTeamPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket",
     "data": {
       "Composite": [
         {
@@ -3476,13 +3476,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetScorePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetScorePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetSimulationDistancePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket",
     "data": {
       "Composite": [
         {
@@ -3497,25 +3497,25 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetSubtitleTextPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetTimePacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetTimePacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSetTitleTextPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundSetTitlesAnimationPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket",
     "data": {
       "Composite": [
         {
@@ -3542,7 +3542,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSoundEntityPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSoundEntityPacket",
     "data": {
       "Composite": [
         {
@@ -3589,7 +3589,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundSoundPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundSoundPacket",
     "data": {
       "Composite": [
         {
@@ -3648,13 +3648,13 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundStartConfigurationPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundStopSoundPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundStopSoundPacket",
     "data": {
       "Composite": [
         {
@@ -3681,7 +3681,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundStoreCookiePacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundStoreCookiePacket",
     "data": {
       "Composite": [
         {
@@ -3704,19 +3704,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundSystemChatPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundSystemChatPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTabListPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundTabListPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundTagQueryPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundTagQueryPacket",
     "data": {
       "Composite": [
         {
@@ -3739,7 +3739,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundTakeItemEntityPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket",
     "data": {
       "Composite": [
         {
@@ -3766,19 +3766,19 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTeleportEntityPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTestInstanceBlockStatus.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundTickingStatePacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundTickingStatePacket",
     "data": {
       "Composite": [
         {
@@ -3799,7 +3799,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundTickingStepPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundTickingStepPacket",
     "data": {
       "Composite": [
         {
@@ -3814,7 +3814,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundTransferPacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundTransferPacket",
     "data": {
       "Composite": [
         {
@@ -3835,7 +3835,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundUpdateAdvancementsPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket",
     "data": {
       "Composite": [
         {
@@ -3887,13 +3887,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundUpdateAttributesPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundUpdateMobEffectPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket",
     "data": {
       "Composite": [
         {
@@ -3934,13 +3934,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundUpdateRecipesPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundUpdateTagsPacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket",
     "data": {
       "Composite": [
         {
@@ -3957,7 +3957,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundProjectilePowerPacket",
+    "name": "net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket",
     "data": {
       "Composite": [
         {
@@ -3978,37 +3978,37 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundCustomReportDetailsPacket.java",
+    "name": "net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundServerLinksPacket.java",
+    "name": "net.minecraft.network.protocol.common.ClientboundServerLinksPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/game/ClientboundTrackedWaypointPacket.java",
+    "name": "net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundClearDialogPacket",
+    "name": "net.minecraft.network.protocol.common.ClientboundClearDialogPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/common/ClientboundShowDialogPacket.java",
+    "name": "net.minecraft.network.protocol.common.ClientboundShowDialogPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundHelloPacket",
+    "name": "net.minecraft.network.protocol.login.ServerboundHelloPacket",
     "data": {
       "Composite": [
         {
@@ -4031,7 +4031,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundKeyPacket",
+    "name": "net.minecraft.network.protocol.login.ServerboundKeyPacket",
     "data": {
       "Composite": [
         {
@@ -4066,7 +4066,7 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundCustomQueryAnswerPacket",
+    "name": "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket",
     "data": {
       "Composite": [
         {
@@ -4096,13 +4096,13 @@
     "optional_comment": null
   },
   {
-    "name": "ServerboundLoginAcknowledgedPacket",
+    "name": "net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ServerboundCookieResponsePacket",
+    "name": "net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket",
     "data": {
       "Composite": [
         {
@@ -4132,13 +4132,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/login/ClientboundLoginDisconnectPacket.java",
+    "name": "net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundHelloPacket",
+    "name": "net.minecraft.network.protocol.login.ClientboundHelloPacket",
     "data": {
       "Composite": [
         {
@@ -4185,13 +4185,13 @@
     "optional_comment": null
   },
   {
-    "name": "../../decompiled/1.21.10/net/minecraft/network/protocol/login/ClientboundLoginFinishedPacket.java",
+    "name": "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket",
     "data": "Unit",
     "optional": false,
     "optional_comment": null
   },
   {
-    "name": "ClientboundLoginCompressionPacket",
+    "name": "net.minecraft.network.protocol.login.ClientboundLoginCompressionPacket",
     "data": {
       "Composite": [
         {
@@ -4206,7 +4206,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundCustomQueryPacket",
+    "name": "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket",
     "data": {
       "Composite": [
         {
@@ -4235,7 +4235,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientboundCookieRequestPacket",
+    "name": "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket",
     "data": {
       "Composite": [
         {
@@ -4250,7 +4250,7 @@
     "optional_comment": null
   },
   {
-    "name": "ClientIntentionPacket",
+    "name": "net.minecraft.network.protocol.handshake.ClientIntentionPacket",
     "data": {
       "Composite": [
         {

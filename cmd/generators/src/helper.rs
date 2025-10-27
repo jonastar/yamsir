@@ -1,4 +1,6 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, rc::Rc};
+
+use crate::java_parsers::{JavaPath, extract_class_or_record_block};
 
 pub struct Helper {
     decompiled_path: String,
@@ -10,14 +12,40 @@ impl Helper {
         Self { decompiled_path }
     }
 
-    pub fn get_java_file_path(&self, java_path: &str) -> String {
-        let relative_path = java_path.replace('.', "/");
-        format!("{}/{}.java", self.decompiled_path, relative_path)
+    pub fn get_java_file_path(&self, java_path: &JavaPath) -> String {
+        let path = java_path.file_path();
+        format!("{}/{}", self.decompiled_path, path)
     }
 
     pub fn get_file_path(&self, relative_path: &str) -> String {
         format!("{}/{}", self.decompiled_path, relative_path)
     }
+
+    pub fn get_class(self: &Rc<Self>, java_path: &JavaPath) -> ClassContext {
+        let file_path = self.get_java_file_path(java_path);
+        let inner_class_path = java_path.classes();
+
+        let file = std::fs::read_to_string(&file_path)
+            .unwrap_or_else(|_| panic!("Failed to read Java file: {}", file_path));
+
+        let imports = ImportLookup::from_file(&file_path);
+        let class_block = extract_class_or_record_block(&file, inner_class_path.last().map(|v| *v));
+
+        ClassContext {
+            imports,
+            helper: self.clone(),
+            path: java_path.clone(),
+            block: class_block.to_string(),
+        }
+    }
+}
+
+pub struct ClassContext {
+    pub imports: ImportLookup,
+    pub helper: Rc<Helper>,
+    // We only support single parent class for now, i don't think any deeper nesting is used so its good enough
+    pub path: JavaPath,
+    pub block: String,
 }
 
 pub struct ImportLookup {
@@ -65,11 +93,11 @@ impl ImportLookup {
         ImportLookup { imports, package }
     }
 
-    pub fn to_absolute_path(&self, type_name: &str) -> String {
+    pub fn to_absolute_path(&self, type_name: &str) -> JavaPath {
         if let Some(full_path) = self.imports.get(type_name) {
-            full_path.clone()
+            JavaPath(full_path.clone())
         } else {
-            format!("{}.{}", self.package, type_name)
+            JavaPath(format!("{}.{}", self.package, type_name))
         }
     }
 }

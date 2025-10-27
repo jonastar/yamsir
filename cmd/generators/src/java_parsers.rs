@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 pub fn extract_arguments(input: &str) -> Vec<String> {
     let start = input.find('(').unwrap() + 1;
     let end = input.rfind(')').unwrap();
@@ -217,6 +219,119 @@ pub fn extract_container_content(open: char, close: char, input: &str) -> (&str,
     (&input[start_index + 1..end_index], start_index, end_index)
 }
 
+#[derive(Debug, Clone)]
+pub struct JavaPath(pub String);
+
+impl Display for JavaPath {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl JavaPath {
+    pub fn components(&self) -> Vec<&str> {
+        self.0.split('.').collect()
+    }
+
+    pub fn class_name(&self) -> &str {
+        self.0.rsplit(".").next().unwrap()
+    }
+
+    pub fn file_path(&self) -> String {
+        let mut current_path = String::new();
+        for component in self.components().iter() {
+            if !current_path.is_empty() {
+                current_path.push('/');
+            }
+            current_path.push_str(component);
+
+            if component.chars().next().unwrap().is_uppercase() {
+                // This is a class element, we are at the end
+                break;
+            }
+        }
+        current_path.push_str(".java");
+        current_path
+    }
+
+    pub fn classes(&self) -> Vec<&str> {
+        let comps = self.components();
+        let mut classes = Vec::with_capacity(2);
+        for comp in comps.iter() {
+            if comp.chars().next().unwrap().is_lowercase() {
+                continue;
+            }
+            classes.push(*comp);
+        }
+
+        classes
+    }
+}
+
+const CLASS_ACCESSORS: [&str; 3] = ["public ", "private ", "protected "];
+const CLASS_MODIFIERS: [&str; 4] = ["", "static ", "final ", "abstract "];
+const CLASS_TYPES: [&str; 2] = ["class", "record"];
+
+// Really hacky way of only checking a single class per file, ignoring sub classes and such
+pub fn find_java_class_or_record(input: &str, name: Option<&str>) -> Option<usize> {
+    let name_search_str = if let Some(name) = name {
+        format!(" {}", name)
+    } else {
+        "".to_string()
+    };
+
+    let mut closest = None;
+    for accessor in &CLASS_ACCESSORS {
+        for modifier in &CLASS_MODIFIERS {
+            for class_type in &CLASS_TYPES {
+                let search_str =
+                    format!("{}{}{}{}", accessor, modifier, class_type, name_search_str);
+
+                if let Some(pos) = input.find(&search_str) {
+                    if closest.is_none() || pos < closest.unwrap() {
+                        closest = Some(pos);
+                    }
+                }
+            }
+        }
+    }
+
+    closest
+}
+
+pub fn extract_class_or_record_block<'a>(input: &'a str, name: Option<&str>) -> &'a str {
+    let Some(start) = find_java_class_or_record(input, name) else {
+        panic!("Could not find class or record block for {:?}", name);
+    };
+    let block = extract_block_content(&input[start..]);
+    block.0
+}
+
+const METHOD_STR: &str = "(private|public|protected)( static)? (\\S+) ";
+
+pub fn find_method(input: &str, name: &str) -> Option<usize> {
+    let mut regex_str = String::new();
+    regex_str.push_str(METHOD_STR);
+    regex_str.push_str(name);
+    regex_str.push_str("\\(");
+    println!("Searching for method with regex: {}", regex_str);
+
+    let re = regex::Regex::new(&regex_str).unwrap();
+    if let Some(mat) = re.find(input) {
+        Some(mat.start())
+    } else {
+        None
+    }
+}
+
+pub fn extract_method_block<'a>(input: &'a str, name: &str) -> &'a str {
+    let Some(start) = find_method(input, name) else {
+        panic!("Could not find method block for {}", name);
+    };
+    let block = extract_block_content(&input[start..]);
+    block.0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -339,5 +454,44 @@ $$0.writeOptional(this.sourcePosition, ($$0x, $$1) -> {
         assert_eq!(content, "arg1, nestedCall(arg2, arg3), arg4");
         assert_eq!(start_index, input.find('(').unwrap());
         assert_eq!(end_index, input.rfind(')').unwrap());
+    }
+
+    #[test]
+    fn test_extract_class_or_record_block() {
+        let inner_class = r#"
+            public static class InnerClass {
+                public int prop = 10;
+            }
+"#;
+
+        let input = format!(
+            r#"
+public class TestClass {{
+    public String wahoo = "hello";
+
+    {}
+}}"#,
+            inner_class
+        );
+
+        let block = extract_class_or_record_block(&input, Some("InnerClass"));
+        assert_eq!(block.trim(), "public int prop = 10;");
+    }
+
+    #[test]
+    fn test_extract_method_block() {
+        let input = r#"
+public class TestClass {
+    public void testMethods(int x, String y) {
+        System.out.println(y + y);
+    }
+
+    public void testMethod(int x, String y) {
+        System.out.println(x + y);
+    }
+}"#;
+
+        let block = extract_method_block(&input, "testMethod");
+        assert_eq!(block.trim(), r#"System.out.println(x + y);"#);
     }
 }
