@@ -1,0 +1,15 @@
+[package]
+name = "yamsir-protocol"
+version = "0.0.1"
+edition = "2024"
+
+[dependencies]
+tracing-subscriber = { workspace = true }
+futures-util = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tokio-tungstenite = { workspace = true }

@@ -1,5 +1,7 @@
 use std::fmt::Display;
 
+use serde::Serialize;
+
 pub fn extract_arguments(input: &str) -> Vec<String> {
     let start = input.find('(').unwrap() + 1;
     let end = input.rfind(')').unwrap();
@@ -219,7 +221,7 @@ pub fn extract_container_content(open: char, close: char, input: &str) -> (&str,
     (&input[start_index + 1..end_index], start_index, end_index)
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct JavaPath(pub String);
 
 impl Display for JavaPath {

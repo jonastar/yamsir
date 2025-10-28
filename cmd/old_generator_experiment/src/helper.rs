@@ -100,6 +100,10 @@ impl ImportLookup {
             JavaPath(format!("{}.{}", self.package, type_name))
         }
     }
+
+    pub fn lookup(&self, type_name: &str) -> Option<String> {
+        self.imports.get(type_name).cloned()
+    }
 }
 
 fn java_path_to_file_path(java_path: &str) -> String {

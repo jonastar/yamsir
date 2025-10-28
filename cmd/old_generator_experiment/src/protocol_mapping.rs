@@ -1,15 +1,17 @@
+use serde::Serialize;
+
 use crate::{
     helper::ClassContext,
     java_parsers::{JavaPath, extract_arguments},
 };
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub enum PacketDirection {
     Clientbound,
     Serverbound,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Mapping {
     pub index: i32,
     pub direction: PacketDirection,
@@ -92,14 +94,18 @@ fn extract_packet_line(input: &str) -> Option<(String, String)> {
             );
         }
 
-        let class_name = args[1].strip_suffix(".STREAM_CODEC").unwrap_or_else(|| {
-            // Try GAMEPLAY_STREAM_CODEC
-            let Some(class_name) = args[1].strip_suffix(".GAMEPLAY_STREAM_CODEC") else {
-                panic!("No stream codec {}", input);
-            };
+        let class_name = args[1][..args[1].rfind(".").unwrap()].to_string();
+        // let class_name = args[1].rsplit(".").skip(1).next().unwrap();
 
-            class_name
-        });
+        // let class_name = args[1].strip_suffix(".STREAM_CODEC").unwrap_or_else(|| {
+        //     // Try GAMEPLAY_STREAM_CODEC
+        //     let Some(class_name) = args[1].strip_suffix(".GAMEPLAY_STREAM_CODEC") else {
+        //         // try CONFIG_STREAM_CODEC
+
+        //         panic!("No stream codec {}", input);
+        //     };
+        //     class_name
+        // });
 
         return Some((args[0].clone(), class_name.to_owned()));
     }

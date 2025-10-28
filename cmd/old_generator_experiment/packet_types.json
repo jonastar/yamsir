@@ -22,7 +22,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.status.ClientboundStatusResponsePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -102,13 +104,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundChangeGameModePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -338,13 +344,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundContainerClickPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -422,13 +432,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundDebugSubscriptionRequestPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "UNKNOWN_STREAM_CODEC SET_STREAM_CODEC.map"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundEditBookPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -642,7 +656,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -669,13 +685,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -696,7 +716,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -779,7 +801,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundPlayerInputPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -833,7 +857,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundRecipeBookSeenRecipePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -913,7 +939,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundSetBeaconPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -996,7 +1024,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1168,7 +1198,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundSetTestBlockPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1229,7 +1261,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1295,7 +1329,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1399,7 +1435,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundAwardStatsPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "UNKNOWN_STREAM_CODEC STAT_VALUES_STREAM_CODEC.map"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1449,7 +1487,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1490,7 +1530,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1504,7 +1546,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1570,7 +1614,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1621,7 +1667,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1704,7 +1752,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundCooldownPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1795,25 +1845,33 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundDebugEventPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1864,13 +1922,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.common.ClientboundDisconnectPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "UNKNOWN_STREAM_CODEC ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.map"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1897,13 +1959,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundExplodePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -1945,7 +2011,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2333,7 +2401,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundMapItemDataPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2476,7 +2546,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2515,7 +2587,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2536,7 +2610,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundOpenScreenPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2595,7 +2671,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2717,7 +2795,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2828,31 +2908,41 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2880,7 +2970,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -2940,7 +3032,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3037,13 +3131,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundServerDataPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3193,13 +3291,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3352,7 +3454,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3427,7 +3531,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3477,7 +3583,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetScorePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3498,19 +3606,25 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetTimePacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3705,13 +3819,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundSystemChatPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundTabListPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3767,13 +3885,17 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3888,7 +4010,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3935,7 +4059,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -3979,19 +4105,25 @@
   },
   {
     "name": "net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.common.ClientboundServerLinksPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
   {
     "name": "net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -4003,7 +4135,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.common.ClientboundShowDialogPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -4133,7 +4267,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },
@@ -4186,7 +4322,9 @@
   },
   {
     "name": "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket",
-    "data": "Unit",
+    "data": {
+      "Custom": "StreamCodec.composite"
+    },
     "optional": false,
     "optional_comment": null
   },

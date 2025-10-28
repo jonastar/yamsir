@@ -29,15 +29,6 @@ pub fn extract_types(helper: Rc<Helper>, mappings: Vec<Mapping>) -> Vec<NetworkT
         }
 
         let class_context = helper.get_class(&mapping.class_path);
-
-        // let (parent_class, sub_class) = split_sub_class_path(&mapping.class_path.0).unwrap();
-
-        // let path = if parent_class.0.is_empty() {
-        //     helper.get_java_file_path(&mapping.class_path)
-        // } else {
-        //     helper.get_java_file_path(&parent_class)
-        // };
-
         let type_def = process_class(&class_context);
         types.push(type_def);
     }
@@ -83,6 +74,37 @@ fn process_class(ctx: &ClassContext) -> NetworkType {
                 inner_view, split[1],
             )),
         );
+    } else if assignment_call.right.caller_components == ["StreamCodec", "composite"] {
+        // let block = extract_block_content(&assignment_call.right.arguments[0]).0;
+        // let fields = extract_types_from_friendly_byte_buf_write_block(&block);
+        // panic!(
+        //     "StreamCodec.composite not implemented: {:?} - {:?}",
+        //     assignment_call.right.caller_components, assignment_call.right.arguments
+        // );
+
+        // A composite call has decoders and encoders, alternating
+        let mut fields = Vec::new();
+        let mut value = None;
+        for (i, arg) in assignment_call.right.arguments.iter().enumerate() {
+            if i == assignment_call.right.arguments.len() - 1 {
+                // skip last argument, that's the accumulator
+                break;
+            }
+
+            println!("Argument: {}", arg);
+            if value.is_none() {
+                value = Some(get_stream_codec_type(ctx, arg));
+            } else {
+                let field_name = arg.split_once("::").unwrap().1;
+                println!("collected argument field: {}: {:?}", field_name, value);
+                fields.push(NetworkType::new(
+                    field_name.to_string(),
+                    value.take().unwrap(),
+                ));
+            }
+        }
+
+        return NetworkType::new(ctx.path.0.clone(), TypeData::Composite(fields));
     }
 
     // if inner_view.starts_with("StreamCodec.unit") {
@@ -110,7 +132,13 @@ fn process_class(ctx: &ClassContext) -> NetworkType {
     // }
 
     // TODO
-    return NetworkType::new(ctx.path.0.clone(), TypeData::Unit);
+    return NetworkType::new(
+        ctx.path.0.clone(),
+        TypeData::Custom(format!(
+            "UNKNOWN_STREAM_CODEC {}",
+            assignment_call.right.caller_components.join(".")
+        )),
+    );
 }
 
 fn collect_fields_from_packet_codec_write_method(view: &str, method: &str) -> Vec<NetworkType> {
@@ -319,4 +347,37 @@ fn extract_field_from_friendly_byte_buf_call(call: &Call) -> NetworkType {
     println!("FIELD: {}: {:?}", field, kind);
 
     NetworkType::new(field, kind)
+}
+
+fn get_stream_codec_type(ctx: &ClassContext, input: &str) -> TypeData {
+    if let Some(known) = check_known_types(input) {
+        return known;
+    }
+
+    let components = input.split(".").collect::<Vec<&str>>();
+    assert!(components.len() == 2, "Unexpected type format: {}", input);
+
+    let type_name = components[0];
+    let imported = ctx.imports.lookup(type_name);
+    println!("Type name: {}, imported: {:?}", type_name, imported);
+
+    panic!("Unknown type: {}", input);
+}
+
+fn check_known_types(input: &str) -> Option<TypeData> {
+    if input.starts_with("ByteBufCodecs.lenientJson") {
+        return Some(TypeData::PrefixedString);
+    } else if input.starts_with("ByteBufCodecs.varIntArray") {
+        return Some(TypeData::PrefixedArray(Box::new(NetworkType::new(
+            "",
+            TypeData::VarInt,
+        ))));
+    } else if input.starts_with("ByteBufCodecs.varLongArray") {
+        return Some(TypeData::PrefixedArray(Box::new(NetworkType::new(
+            "",
+            TypeData::VarLong,
+        ))));
+    }
+
+    None
 }

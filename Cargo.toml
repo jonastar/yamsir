@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["cmd/generators","cmd/server"]
+members = ["cmd/generators", "cmd/server", "nbt", "protocol"]
 
 [workspace.dependencies]
 anyhow = { version = "1.0.100", features = ["backtrace"] }
